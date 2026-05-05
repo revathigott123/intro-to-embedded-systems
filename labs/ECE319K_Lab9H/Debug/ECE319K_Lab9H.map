@@ -1,0 +1,705 @@
+******************************************************************************
+            TI ARM Clang Linker PC v4.0.4                      
+******************************************************************************
+>> Linked Thu Apr 23 13:29:30 2026
+
+OUTPUT FILE NAME:   <ECE319K_Lab9H.out>
+ENTRY POINT SYMBOL: "_c_int00_noargs"  address: 00002555
+
+
+MEMORY CONFIGURATION
+
+         name            origin    length      used     unused   attr    fill
+----------------------  --------  ---------  --------  --------  ----  --------
+  FLASH                 00000000   00020000  00004e78  0001b188  R  X
+  SRAM                  20200000   00008000  000005e0  00007a20  RW X
+  BCR_CONFIG            41c00000   00000080  00000000  00000080  R   
+  BSL_CONFIG            41c00100   00000080  00000000  00000080  R   
+
+
+SEGMENT ALLOCATION MAP
+
+run origin  load origin   length   init length attrs members
+----------  ----------- ---------- ----------- ----- -------
+00000000    00000000    00004e78   00004e78    r-x
+  00000000    00000000    000000c0   000000c0    r-- .intvecs
+  000000c0    000000c0    00002800   00002800    r-x .text
+  000028c0    000028c0    00002560   00002560    r-- .rodata
+  00004e20    00004e20    00000008   00000008    r-- .init_array
+  00004e28    00004e28    00000050   00000050    r-- .cinit
+20200000    20200000    000003e2   00000000    rw-
+  20200000    20200000    00000200   00000000    rw- .sysmem
+  20200200    20200200    0000012e   00000000    rw- .bss
+  20200330    20200330    000000b2   00000000    rw- .data
+20207e00    20207e00    00000200   00000000    rw-
+  20207e00    20207e00    00000200   00000000    rw- .stack
+
+
+SECTION ALLOCATION MAP
+
+ output                                  attributes/
+section   page    origin      length       input sections
+--------  ----  ----------  ----------   ----------------
+.intvecs   0    00000000    000000c0     
+                  00000000    000000c0     startup_mspm0g3507_ticlang.o (.intvecs)
+
+.binit     0    00000000    00000000     
+
+.text      0    000000c0    00002800     
+                  000000c0    00000210     ST7735.o (.text._Z17ST7735_DrawBitmapssPKtss)
+                  000002d0    000001dc     Lab9HMain.o (.text.TIMG12_IRQHandler)
+                  000004ac    000001b4     Clock.o (.text._Z15Clock_Init80MHzi)
+                  00000660    000001a4     ST7735.o (.text._Z15ST7735_DrawCharsscssh)
+                  00000804    000001a4     Lab9HMain.o (.text.main)
+                  000009a8    000001a0     ST7735.o (.text._Z16ST7735_DrawCharSsscssh)
+                  00000b48    00000180     SmallFont.o (.text._Z21SmallFont_OutVerticaljss)
+                  00000cc8    00000168     Display.o (.text._Z13DrawNextPieceh)
+                  00000e30    00000168     Display.o (.text._Z14DrawNextPiece2h)
+                  00000f98    00000128     Lab9HMain.o (.text._Z11PieceRotatev)
+                  000010c0    00000118     ST7735.o (.text._Z15ST7735_FillRectsssst)
+                  000011d8    00000104     Lab9HMain.o (.text._Z9ClearRowsv)
+                  000012dc    000000f8     SPI.o (.text._Z8SPI_Initv)
+                  000013d4    000000d0     ST7735.o (.text._Z14ST7735_OutCharc)
+                  000014a4    000000b2     Display.o (.text._Z19DrawGameOverSpanishv)
+                  00001556    00000002     libclang_rt.builtins.a : aeabi_div0.c.obj (.text.__aeabi_idiv0)
+                  00001558    000000b0     ST7735.o (.text._Z20ST7735_DrawFastHLinessst)
+                  00001608    000000b0     ST7735.o (.text._Z20ST7735_DrawFastVLinessst)
+                  000016b8    000000a4     Display.o (.text._Z19DrawGameOverEnglishv)
+                  0000175c    000000a2     ST7735.o (.text._ZL11commandListPKh)
+                  000017fe    00000002     libc.a : _lock.c.obj (.text._nop)
+                  00001800    00000098     ST7735.o (.text._Z12ST7735_InitR10initRFlags)
+                  00001898    00000094     Timer.o (.text._Z15TimerG12_IntArmjj)
+                  0000192c    00000088     Lab9HMain.o (.text._Z9CheckRowsv)
+                  000019b4    00000088     ST7735.o (.text._ZL13setAddrWindowhhhh)
+                  00001a3c    00000084     ST7735.o (.text._Z17ST7735_DrawStringttPcs)
+                  00001ac0    0000007c     LaunchPad.o (.text._Z14LaunchPad_Initv)
+                  00001b3c    0000007c     SlidePot.o (.text._ZN8SlidePot4InitEv)
+                  00001bb8    0000007c     libc.a : copy_decompress_lzss.c.obj (.text:decompress:lzss)
+                  00001c34    00000070     ST7735.o (.text._Z16ST7735_DrawPixelsst)
+                  00001ca4    00000068     Lab9HMain.o (.text._Z9PieceMovei)
+                  00001d0c    00000064     Lab9HMain.o (.text._Z9DrawPiecev)
+                  00001d70    00000056     libclang_rt.builtins.a : aeabi_idivmod.S.obj (.text.__aeabi_idivmod)
+                  00001dc6    00000002     --HOLE-- [fill = 0]
+                  00001dc8    00000054     Lab9HMain.o (.text._Z10ErasePiecev)
+                  00001e1c    00000054     libc.a : autoinit.c.obj (.text:__TI_auto_init_nobinit)
+                  00001e70    0000004c     Lab9HMain.o (.text._Z8GameOverv)
+                  00001ebc    0000004c     Lab9HMain.o (.text._Z9BoardInitv)
+                  00001f08    00000048     Lab9HMain.o (.text._Z13GetPieceColorh)
+                  00001f50    00000048     SPI.o (.text._Z14SPI_OutCommandc)
+                  00001f98    00000048     SlidePot.o (.text._ZN8SlidePot2InEv)
+                  00001fe0    00000044     Sound.o (.text.SysTick_Handler)
+                  00002024    00000044     Lab9HMain.o (.text._Z13CheckGameOverv)
+                  00002068    00000040     TExaS.o (.text.TIMG7_IRQHandler)
+                  000020a8    00000040     Sound.o (.text._Z14SysTick_IntArmjj)
+                  000020e8    00000040     Lab9HMain.o (.text._Z9PieceInitv)
+                  00002128    00000040     SPI.o (.text._Z9SPI_Resetv)
+                  00002168    00000040     libclang_rt.builtins.a : aeabi_uidivmod.S.obj (.text.__aeabi_uidivmod)
+                  000021a8    0000003c     Lab9HMain.o (.text._Z14ToggleLanguagev)
+                  000021e4    0000003c     DAC5.o (.text._Z9DAC5_Initv)
+                  00002220    0000003c     SlidePot.o (.text._ZN8SlidePot9DirectionEv)
+                  0000225c    00000038     Display.o (.text._Z10DrawBorderv)
+                  00002294    00000038     SPI.o (.text._Z11SPI_OutDatac)
+                  000022cc    00000038     LaunchPad.o (.text._Z15ActivatePortA_Bv)
+                  00002304    00000038     Switch.o (.text._Z9Switch_Inv)
+                  0000233c    00000038     libc.a : rand.c.obj (.text.rand)
+                  00002374    00000034     Lab9HMain.o (.text._Z12GetTimeLimitv)
+                  000023a8    00000034     Clock.o (.text._Z14Clock_Delay1msj)
+                  000023dc    00000034     Lab9HMain.o (.text._Z14PieceRandomizev)
+                  00002410    00000034     ST7735.o (.text._Z16ST7735_SetCursorjj)
+                  00002444    00000030     Display.o (.text._Z15DrawScoreNumberj)
+                  00002474    00000030     Display.o (.text._Z8DrawCelliit)
+                  000024a4    00000030     ST7735.o (.text._ZL10commonInitPKh)
+                  000024d4    0000002c     ST7735.o (.text._Z17ST7735_FillScreent)
+                  00002500    0000002c     LED.o (.text._Z8LED_Initv)
+                  0000252c    00000028     Sound.o (.text._Z10Sound_Initv)
+                  00002554    00000028     libc.a : boot_cortex_m.c.obj (.text:_c_int00_noargs)
+                  0000257c    00000026     ST7735.o (.text._Z16ST7735_OutStringPc)
+                  000025a2    00000026     Display.o (.text._Z9EraseCellii)
+                  000025c8    00000024     libc.a : rand.c.obj (.text.srand)
+                  000025ec    00000022     SlidePot.o (.text._ZN8SlidePot4SaveEj)
+                  0000260e    00000002     --HOLE-- [fill = 0]
+                  00002610    00000020     Sound.o (.text._Z11Sound_StartPKhj)
+                  00002630    00000020     Switch.o (.text._Z11Switch_Initv)
+                  00002650    00000020     Display.o (.text._Z16DrawScoreEnglishv)
+                  00002670    00000020     Display.o (.text._Z16DrawScoreSpanishv)
+                  00002690    00000020     Display.o (.text._Z20DrawNextLabelEnglishv)
+                  000026b0    00000020     Display.o (.text._Z20DrawNextLabelSpanishv)
+                  000026d0    00000020     DAC5.o (.text._Z8DAC5_Outj)
+                  000026f0    0000001e     ST7735.o (.text._ZL9pushColort)
+                  0000270e    0000001e     SlidePot.o (.text._ZN8SlidePotC2Ejj)
+                  0000272c    0000001c     startup_mspm0g3507_ticlang.o (.text.Default_Handler)
+                  00002748    0000001c     startup_mspm0g3507_ticlang.o (.text.HardFault_Handler)
+                  00002764    00000018     Lab9HMain.o (.text._Z11UpdateScorejj)
+                  0000277c    00000018     Lab9HMain.o (.text.__cxx_global_var_init)
+                  00002794    00000016     Display.o (.text._Z10ClearBoardv)
+                  000027aa    00000016     SlidePot.o (.text._ZN8SlidePot7ConvertEj)
+                  000027c0    00000016     libc.a : copy_zero_init.c.obj (.text:decompress:ZI:__TI_zero_init_nomemset)
+                  000027d6    00000002     --HOLE-- [fill = 0]
+                  000027d8    00000014     Sound.o (.text._Z10Sound_Dropv)
+                  000027ec    00000014     Display.o (.text._Z12Display_Initv)
+                  00002800    00000014     Sound.o (.text._Z14Sound_GameOverv)
+                  00002814    00000014     ST7735.o (.text._Z19ST7735_SetTextColort)
+                  00002828    00000014     LED.o (.text._Z6LED_Onj)
+                  0000283c    00000014     LED.o (.text._Z7LED_Offj)
+                  00002850    00000012     libc.a : memcpy16.S.obj (.text:TI_memcpy_small)
+                  00002862    00000012            : copy_decompress_none.c.obj (.text:decompress:none)
+                  00002874    00000010     Clock.o (.text._Z11Clock_Delayj)
+                  00002884    0000000c     Clock.o (.text._Z10Clock_Freqv)
+                  00002890    0000000a     Lab9HMain.o (.text._Z8PLL_Initv)
+                  0000289a    00000008     Lab9HMain.o (.text._GLOBAL__sub_I_Lab9HMain.cpp)
+                  000028a2    00000002     --HOLE-- [fill = 0]
+                  000028a4    00000008     libclang_rt.builtins.a : aeabi_memcpy.S.obj (.text.__aeabi_memcpy)
+                  000028ac    00000006     libc.a : exit.c.obj (.text:abort)
+                  000028b2    00000004     libsysbm.a : hostexit.c.obj (.text.HOSTexit)
+                  000028b6    00000004     startup_mspm0g3507_ticlang.o (.text.Reset_Handler)
+                  000028ba    00000004     libc.a : pre_init.c.obj (.text._system_pre_init)
+                  000028be    00000002     --HOLE-- [fill = 0]
+
+.cinit     0    00004e28    00000050     
+                  00004e28    00000025     (.cinit..data.load) [load image, compression = lzss]
+                  00004e4d    00000003     --HOLE-- [fill = 0]
+                  00004e50    0000000c     (__TI_handler_table)
+                  00004e5c    00000008     (.cinit..bss.load) [load image, compression = zero_init]
+                  00004e64    00000010     (__TI_cinit_table)
+                  00004e74    00000004     --HOLE-- [fill = 0]
+
+.rodata    0    000028c0    00002560     
+                  000028c0    00000ff0     Sound.o (.rodata._ZL5shoot)
+                  000038b0    00000d31     Sound.o (.rodata._ZL13invaderkilled)
+                  000045e1    000004fb     ST7735.o (.rodata._ZL4Font)
+                  00004adc    00000258     SmallFont.o (.rodata._ZL17SmallFontVertical)
+                  00004d34    0000003c     SmallFont.o (.rodata._ZL6dblank)
+                  00004d70    0000003b     ST7735.o (.rodata._ZL5Rcmd1)
+                  00004dab    0000002b     ST7735.o (.rodata._ZL5Rcmd3)
+                  00004dd6    00000016     ST7735.o (.rodata.str1.14736978382213673245.1)
+                  00004dec    0000000d     ST7735.o (.rodata._ZL10Rcmd2green)
+                  00004df9    0000000d     ST7735.o (.rodata._ZL8Rcmd2red)
+                  00004e06    00000007     Display.o (.rodata.str1.10198811893374895982.1)
+                  00004e0d    00000006     Display.o (.rodata.str1.14080748522769836159.1)
+                  00004e13    00000006     Display.o (.rodata.str1.4143226592255356034.1)
+                  00004e19    00000006     Display.o (.rodata.str1.4747446037944111300.1)
+                  00004e1f    00000001     --HOLE-- [fill = 0]
+
+.init_array 
+*          0    00004e20    00000008     
+                  00004e20    00000004     Lab9HMain.o (.init_array)
+                  00004e24    00000004     --HOLE-- [fill = 0]
+
+.sysmem    0    20200000    00000200     UNINITIALIZED
+                  20200000    00000010     libc.a : memory.c.obj (.sysmem)
+                  20200010    000001f0     --HOLE--
+
+.bss       0    20200200    0000012e     UNINITIALIZED
+                  20200200    000000c8     Lab9HMain.o (.bss.board)
+                  202002c8    00000050     Lab9HMain.o (.bss.fullRows)
+                  20200318    00000004     Sound.o (.bss.SoundCount)
+                  2020031c    00000004     Sound.o (.bss.SoundPt)
+                  20200320    00000004     TExaS.o (.bss.TExaSLogic)
+                  20200324    00000004     TExaS.o (.bss.TExaSadc)
+                  20200328    00000001     ST7735.o (.bss._ZL8ColStart)
+                  20200329    00000001     ST7735.o (.bss._ZL8RowStart)
+                  2020032a    00000001     ST7735.o (.bss._ZL8TabColor)
+                  2020032b    00000001     Lab9HMain.o (.bss.currentPiece)
+                  2020032c    00000001     Lab9HMain.o (.bss.nextPiece1)
+                  2020032d    00000001     Lab9HMain.o (.bss.nextPiece2)
+
+.data      0    20200330    000000b2     UNINITIALIZED
+                  20200330    00000060     Lab9HMain.o (.data.pieces)
+                  20200390    00000014     Lab9HMain.o (.data.Joystick)
+                  202003a4    00000004     Clock.o (.data.BusFreq)
+                  202003a8    00000004     ST7735.o (.data.StX)
+                  202003ac    00000004     ST7735.o (.data.StY)
+                  202003b0    00000004     Lab9HMain.o (.data._ZZ4mainE11lastButtons)
+                  202003b4    00000004     libc.a : _lock.c.obj (.data._lock)
+                  202003b8    00000004            : _lock.c.obj (.data._unlock)
+                  202003bc    00000004     Lab9HMain.o (.data.anchor_col)
+                  202003c0    00000004     Lab9HMain.o (.data.anchor_row)
+                  202003c4    00000004     libc.a : rand.c.obj (.data.next)
+                  202003c8    00000004     Lab9HMain.o (.data.numFullRows)
+                  202003cc    00000004     Lab9HMain.o (.data.score)
+                  202003d0    00000004     Lab9HMain.o (.data.timeLeft)
+                  202003d4    00000004     Lab9HMain.o (.data.totalRows)
+                  202003d8    00000002     ST7735.o (.data.StTextColor)
+                  202003da    00000002     ST7735.o (.data._ZL6_width)
+                  202003dc    00000002     ST7735.o (.data._ZL7_height)
+                  202003de    00000001     Lab9HMain.o (.data.gameOver)
+                  202003df    00000001     Lab9HMain.o (.data.isEnglish)
+                  202003e0    00000001     Lab9HMain.o (.data.playDropSound)
+                  202003e1    00000001     Lab9HMain.o (.data.playGameoverSound)
+
+.stack     0    20207e00    00000200     UNINITIALIZED
+                  20207e00    00000004     libc.a : boot_cortex_m.c.obj (.stack)
+                  20207e04    000001fc     --HOLE--
+
+__llvm_prf_cnts 
+*          0    20200000    00000000     UNINITIALIZED
+
+__llvm_prf_bits 
+*          0    20200000    00000000     UNINITIALIZED
+
+MODULE SUMMARY
+
+       Module                         code    ro data   rw data
+       ------                         ----    -------   -------
+    .\
+       Sound.o                        244     7457      8      
+       ST7735.o                       3130    1425      17     
+       Lab9HMain.o                    2462    4         431    
+       Display.o                      1422    25        0      
+       SmallFont.o                    384     660       0      
+       Clock.o                        516     0         4      
+       SPI.o                          440     0         0      
+       SlidePot.o                     342     0         0      
+       LaunchPad.o                    180     0         0      
+       Timer.o                        148     0         0      
+       DAC5.o                         92      0         0      
+       Switch.o                       88      0         0      
+       LED.o                          84      0         0      
+       TExaS.o                        64      0         8      
+    +--+------------------------------+-------+---------+---------+
+       Total:                         9596    9571      468    
+                                                               
+    .\ticlang\
+       startup_mspm0g3507_ticlang.o   60      192       0      
+    +--+------------------------------+-------+---------+---------+
+       Total:                         60      192       0      
+                                                               
+    C:\ti\ccs2040\ccs\tools\compiler\ti-cgt-armllvm_4.0.4.LTS\lib\armv6m-ti-none-eabi/c/libc.a
+       copy_decompress_lzss.c.obj     124     0         0      
+       rand.c.obj                     92      0         4      
+       autoinit.c.obj                 84      0         0      
+       boot_cortex_m.c.obj            40      0         0      
+       copy_zero_init.c.obj           22      0         0      
+       copy_decompress_none.c.obj     18      0         0      
+       memcpy16.S.obj                 18      0         0      
+       _lock.c.obj                    2       0         8      
+       exit.c.obj                     6       0         0      
+       pre_init.c.obj                 4       0         0      
+    +--+------------------------------+-------+---------+---------+
+       Total:                         410     0         12     
+                                                               
+    C:\ti\ccs2040\ccs\tools\compiler\ti-cgt-armllvm_4.0.4.LTS\lib\armv6m-ti-none-eabi/c/libsysbm.a
+       hostexit.c.obj                 4       0         0      
+    +--+------------------------------+-------+---------+---------+
+       Total:                         4       0         0      
+                                                               
+    C:\ti\ccs2040\ccs\tools\compiler\ti-cgt-armllvm_4.0.4.LTS\lib\armv6m-ti-none-eabi/libclang_rt.builtins.a
+       aeabi_idivmod.S.obj            86      0         0      
+       aeabi_uidivmod.S.obj           64      0         0      
+       aeabi_memcpy.S.obj             8       0         0      
+       aeabi_div0.c.obj               2       0         0      
+    +--+------------------------------+-------+---------+---------+
+       Total:                         160     0         0      
+                                                               
+       Heap:                          0       0         512    
+       Stack:                         0       0         512    
+       Linker Generated:              0       73        0      
+    +--+------------------------------+-------+---------+---------+
+       Grand Total:                   10230   9836      1504   
+
+
+LINKER GENERATED COPY TABLES
+
+__TI_cinit_table @ 00004e64 records: 2, size/record: 8, table size: 16
+	.data: load addr=00004e28, load size=00000025 bytes, run addr=20200330, run size=000000b2 bytes, compression=lzss
+	.bss: load addr=00004e5c, load size=00000008 bytes, run addr=20200200, run size=0000012e bytes, compression=zero_init
+
+
+LINKER GENERATED HANDLER TABLE
+
+__TI_handler_table @ 00004e50 records: 3, size/record: 4, table size: 12
+	index: 0, handler: __TI_decompress_lzss
+	index: 1, handler: __TI_decompress_none
+	index: 2, handler: __TI_zero_init
+
+
+GLOBAL SYMBOLS: SORTED ALPHABETICALLY BY Name 
+
+address   name                        
+-------   ----                        
+0000272d  ADC0_IRQHandler             
+0000272d  ADC1_IRQHandler             
+0000272d  AES_IRQHandler              
+202003a4  BusFreq                     
+000028b2  C$$EXIT                     
+0000272d  CANFD0_IRQHandler           
+0000272d  DAC0_IRQHandler             
+0000272d  DMA_IRQHandler              
+0000272d  Default_Handler             
+0000272d  GROUP0_IRQHandler           
+0000272d  GROUP1_IRQHandler           
+000028b3  HOSTexit                    
+00002749  HardFault_Handler           
+0000272d  I2C0_IRQHandler             
+0000272d  I2C1_IRQHandler             
+20200390  Joystick                    
+0000272d  NMI_Handler                 
+0000272d  PendSV_Handler              
+0000272d  RTC_IRQHandler              
+000028b7  Reset_Handler               
+00004e20  SHT$$INIT_ARRAY$$Base       
+00004e24  SHT$$INIT_ARRAY$$Limit      
+0000272d  SPI0_IRQHandler             
+0000272d  SPI1_IRQHandler             
+0000272d  SVC_Handler                 
+20200318  SoundCount                  
+2020031c  SoundPt                     
+202003d8  StTextColor                 
+202003a8  StX                         
+202003ac  StY                         
+00001fe1  SysTick_Handler             
+20200320  TExaSLogic                  
+20200324  TExaSadc                    
+0000272d  TIMA0_IRQHandler            
+0000272d  TIMA1_IRQHandler            
+0000272d  TIMG0_IRQHandler            
+000002d1  TIMG12_IRQHandler           
+0000272d  TIMG6_IRQHandler            
+00002069  TIMG7_IRQHandler            
+0000272d  TIMG8_IRQHandler            
+00002851  TI_memcpy_small             
+0000272d  UART0_IRQHandler            
+0000272d  UART1_IRQHandler            
+0000272d  UART2_IRQHandler            
+0000272d  UART3_IRQHandler            
+00002795  _Z10ClearBoardv             
+00002885  _Z10Clock_Freqv             
+0000225d  _Z10DrawBorderv             
+00001dc9  _Z10ErasePiecev             
+000027d9  _Z10Sound_Dropv             
+0000252d  _Z10Sound_Initv             
+00002875  _Z11Clock_Delayj            
+00000f99  _Z11PieceRotatev            
+00002295  _Z11SPI_OutDatac            
+00002611  _Z11Sound_StartPKhj         
+00002631  _Z11Switch_Initv            
+00002765  _Z11UpdateScorejj           
+000027ed  _Z12Display_Initv           
+00002375  _Z12GetTimeLimitv           
+00001801  _Z12ST7735_InitR10initRFlags
+00002025  _Z13CheckGameOverv          
+00000cc9  _Z13DrawNextPieceh          
+00001f09  _Z13GetPieceColorh          
+000023a9  _Z14Clock_Delay1msj         
+00000e31  _Z14DrawNextPiece2h         
+00001ac1  _Z14LaunchPad_Initv         
+000023dd  _Z14PieceRandomizev         
+00001f51  _Z14SPI_OutCommandc         
+000013d5  _Z14ST7735_OutCharc         
+00002801  _Z14Sound_GameOverv         
+000020a9  _Z14SysTick_IntArmjj        
+000021a9  _Z14ToggleLanguagev         
+000022cd  _Z15ActivatePortA_Bv        
+000004ad  _Z15Clock_Init80MHzi        
+00002445  _Z15DrawScoreNumberj        
+00000661  _Z15ST7735_DrawCharsscssh   
+000010c1  _Z15ST7735_FillRectsssst    
+00001899  _Z15TimerG12_IntArmjj       
+00002651  _Z16DrawScoreEnglishv       
+00002671  _Z16DrawScoreSpanishv       
+000009a9  _Z16ST7735_DrawCharSsscssh  
+00001c35  _Z16ST7735_DrawPixelsst     
+0000257d  _Z16ST7735_OutStringPc      
+00002411  _Z16ST7735_SetCursorjj      
+000000c1  _Z17ST7735_DrawBitmapssPKtss
+00001a3d  _Z17ST7735_DrawStringttPcs  
+000024d5  _Z17ST7735_FillScreent      
+000016b9  _Z19DrawGameOverEnglishv    
+000014a5  _Z19DrawGameOverSpanishv    
+00002815  _Z19ST7735_SetTextColort    
+00002691  _Z20DrawNextLabelEnglishv   
+000026b1  _Z20DrawNextLabelSpanishv   
+00001559  _Z20ST7735_DrawFastHLinessst
+00001609  _Z20ST7735_DrawFastVLinessst
+00000b49  _Z21SmallFont_OutVerticaljss
+00002829  _Z6LED_Onj                  
+0000283d  _Z7LED_Offj                 
+000026d1  _Z8DAC5_Outj                
+00002475  _Z8DrawCelliit              
+00001e71  _Z8GameOverv                
+00002501  _Z8LED_Initv                
+00002891  _Z8PLL_Initv                
+000012dd  _Z8SPI_Initv                
+00001ebd  _Z9BoardInitv               
+0000192d  _Z9CheckRowsv               
+000011d9  _Z9ClearRowsv               
+000021e5  _Z9DAC5_Initv               
+00001d0d  _Z9DrawPiecev               
+000025a3  _Z9EraseCellii              
+000020e9  _Z9PieceInitv               
+00001ca5  _Z9PieceMovei               
+00002129  _Z9SPI_Resetv               
+00002305  _Z9Switch_Inv               
+00001f99  _ZN8SlidePot2InEv           
+00001b3d  _ZN8SlidePot4InitEv         
+000025ed  _ZN8SlidePot4SaveEj         
+000027ab  _ZN8SlidePot7ConvertEj      
+00002221  _ZN8SlidePot9DirectionEv    
+0000270f  _ZN8SlidePotC1Ejj           
+0000270f  _ZN8SlidePotC2Ejj           
+20208000  __STACK_END                 
+00000200  __STACK_SIZE                
+00000200  __SYSMEM_SIZE               
+00000000  __TI_ATRegion0_region_sz    
+00000000  __TI_ATRegion0_src_addr     
+00000000  __TI_ATRegion0_trg_addr     
+00000000  __TI_ATRegion1_region_sz    
+00000000  __TI_ATRegion1_src_addr     
+00000000  __TI_ATRegion1_trg_addr     
+00000000  __TI_ATRegion2_region_sz    
+00000000  __TI_ATRegion2_src_addr     
+00000000  __TI_ATRegion2_trg_addr     
+00004e64  __TI_CINIT_Base             
+00004e74  __TI_CINIT_Limit            
+00004e74  __TI_CINIT_Warm             
+00004e50  __TI_Handler_Table_Base     
+00004e5c  __TI_Handler_Table_Limit    
+00001e1d  __TI_auto_init_nobinit      
+00001bb9  __TI_decompress_lzss        
+00002863  __TI_decompress_none        
+ffffffff  __TI_pprof_out_hndl         
+ffffffff  __TI_prof_data_size         
+ffffffff  __TI_prof_data_start        
+00000000  __TI_static_base__          
+000027c1  __TI_zero_init_nomemset     
+00001d71  __aeabi_idiv                
+00001557  __aeabi_idiv0               
+00001d71  __aeabi_idivmod             
+000028a5  __aeabi_memcpy              
+000028a5  __aeabi_memcpy4             
+000028a5  __aeabi_memcpy8             
+00002169  __aeabi_uidiv               
+00002169  __aeabi_uidivmod            
+ffffffff  __binit__                   
+UNDEFED   __mpu_init                  
+20207e00  __stack                     
+20200000  __start___llvm_prf_bits     
+20200000  __start___llvm_prf_cnts     
+20200000  __stop___llvm_prf_bits      
+20200000  __stop___llvm_prf_cnts      
+00002555  _c_int00_noargs             
+202003b4  _lock                       
+000017ff  _nop                        
+20200000  _sys_memory                 
+UNDEFED   _system_post_cinit          
+000028bb  _system_pre_init            
+202003b8  _unlock                     
+000028ad  abort                       
+202003bc  anchor_col                  
+202003c0  anchor_row                  
+ffffffff  binit                       
+20200200  board                       
+2020032b  currentPiece                
+202002c8  fullRows                    
+202003de  gameOver                    
+00000000  interruptVectors            
+202003df  isEnglish                   
+00000805  main                        
+2020032c  nextPiece1                  
+2020032d  nextPiece2                  
+202003c8  numFullRows                 
+20200330  pieces                      
+202003e0  playDropSound               
+202003e1  playGameoverSound           
+0000233d  rand                        
+202003cc  score                       
+000025c9  srand                       
+202003d0  timeLeft                    
+202003d4  totalRows                   
+
+
+GLOBAL SYMBOLS: SORTED BY Symbol Address 
+
+address   name                        
+-------   ----                        
+00000000  __TI_ATRegion0_region_sz    
+00000000  __TI_ATRegion0_src_addr     
+00000000  __TI_ATRegion0_trg_addr     
+00000000  __TI_ATRegion1_region_sz    
+00000000  __TI_ATRegion1_src_addr     
+00000000  __TI_ATRegion1_trg_addr     
+00000000  __TI_ATRegion2_region_sz    
+00000000  __TI_ATRegion2_src_addr     
+00000000  __TI_ATRegion2_trg_addr     
+00000000  __TI_static_base__          
+00000000  interruptVectors            
+000000c1  _Z17ST7735_DrawBitmapssPKtss
+00000200  __STACK_SIZE                
+00000200  __SYSMEM_SIZE               
+000002d1  TIMG12_IRQHandler           
+000004ad  _Z15Clock_Init80MHzi        
+00000661  _Z15ST7735_DrawCharsscssh   
+00000805  main                        
+000009a9  _Z16ST7735_DrawCharSsscssh  
+00000b49  _Z21SmallFont_OutVerticaljss
+00000cc9  _Z13DrawNextPieceh          
+00000e31  _Z14DrawNextPiece2h         
+00000f99  _Z11PieceRotatev            
+000010c1  _Z15ST7735_FillRectsssst    
+000011d9  _Z9ClearRowsv               
+000012dd  _Z8SPI_Initv                
+000013d5  _Z14ST7735_OutCharc         
+000014a5  _Z19DrawGameOverSpanishv    
+00001557  __aeabi_idiv0               
+00001559  _Z20ST7735_DrawFastHLinessst
+00001609  _Z20ST7735_DrawFastVLinessst
+000016b9  _Z19DrawGameOverEnglishv    
+000017ff  _nop                        
+00001801  _Z12ST7735_InitR10initRFlags
+00001899  _Z15TimerG12_IntArmjj       
+0000192d  _Z9CheckRowsv               
+00001a3d  _Z17ST7735_DrawStringttPcs  
+00001ac1  _Z14LaunchPad_Initv         
+00001b3d  _ZN8SlidePot4InitEv         
+00001bb9  __TI_decompress_lzss        
+00001c35  _Z16ST7735_DrawPixelsst     
+00001ca5  _Z9PieceMovei               
+00001d0d  _Z9DrawPiecev               
+00001d71  __aeabi_idiv                
+00001d71  __aeabi_idivmod             
+00001dc9  _Z10ErasePiecev             
+00001e1d  __TI_auto_init_nobinit      
+00001e71  _Z8GameOverv                
+00001ebd  _Z9BoardInitv               
+00001f09  _Z13GetPieceColorh          
+00001f51  _Z14SPI_OutCommandc         
+00001f99  _ZN8SlidePot2InEv           
+00001fe1  SysTick_Handler             
+00002025  _Z13CheckGameOverv          
+00002069  TIMG7_IRQHandler            
+000020a9  _Z14SysTick_IntArmjj        
+000020e9  _Z9PieceInitv               
+00002129  _Z9SPI_Resetv               
+00002169  __aeabi_uidiv               
+00002169  __aeabi_uidivmod            
+000021a9  _Z14ToggleLanguagev         
+000021e5  _Z9DAC5_Initv               
+00002221  _ZN8SlidePot9DirectionEv    
+0000225d  _Z10DrawBorderv             
+00002295  _Z11SPI_OutDatac            
+000022cd  _Z15ActivatePortA_Bv        
+00002305  _Z9Switch_Inv               
+0000233d  rand                        
+00002375  _Z12GetTimeLimitv           
+000023a9  _Z14Clock_Delay1msj         
+000023dd  _Z14PieceRandomizev         
+00002411  _Z16ST7735_SetCursorjj      
+00002445  _Z15DrawScoreNumberj        
+00002475  _Z8DrawCelliit              
+000024d5  _Z17ST7735_FillScreent      
+00002501  _Z8LED_Initv                
+0000252d  _Z10Sound_Initv             
+00002555  _c_int00_noargs             
+0000257d  _Z16ST7735_OutStringPc      
+000025a3  _Z9EraseCellii              
+000025c9  srand                       
+000025ed  _ZN8SlidePot4SaveEj         
+00002611  _Z11Sound_StartPKhj         
+00002631  _Z11Switch_Initv            
+00002651  _Z16DrawScoreEnglishv       
+00002671  _Z16DrawScoreSpanishv       
+00002691  _Z20DrawNextLabelEnglishv   
+000026b1  _Z20DrawNextLabelSpanishv   
+000026d1  _Z8DAC5_Outj                
+0000270f  _ZN8SlidePotC1Ejj           
+0000270f  _ZN8SlidePotC2Ejj           
+0000272d  ADC0_IRQHandler             
+0000272d  ADC1_IRQHandler             
+0000272d  AES_IRQHandler              
+0000272d  CANFD0_IRQHandler           
+0000272d  DAC0_IRQHandler             
+0000272d  DMA_IRQHandler              
+0000272d  Default_Handler             
+0000272d  GROUP0_IRQHandler           
+0000272d  GROUP1_IRQHandler           
+0000272d  I2C0_IRQHandler             
+0000272d  I2C1_IRQHandler             
+0000272d  NMI_Handler                 
+0000272d  PendSV_Handler              
+0000272d  RTC_IRQHandler              
+0000272d  SPI0_IRQHandler             
+0000272d  SPI1_IRQHandler             
+0000272d  SVC_Handler                 
+0000272d  TIMA0_IRQHandler            
+0000272d  TIMA1_IRQHandler            
+0000272d  TIMG0_IRQHandler            
+0000272d  TIMG6_IRQHandler            
+0000272d  TIMG8_IRQHandler            
+0000272d  UART0_IRQHandler            
+0000272d  UART1_IRQHandler            
+0000272d  UART2_IRQHandler            
+0000272d  UART3_IRQHandler            
+00002749  HardFault_Handler           
+00002765  _Z11UpdateScorejj           
+00002795  _Z10ClearBoardv             
+000027ab  _ZN8SlidePot7ConvertEj      
+000027c1  __TI_zero_init_nomemset     
+000027d9  _Z10Sound_Dropv             
+000027ed  _Z12Display_Initv           
+00002801  _Z14Sound_GameOverv         
+00002815  _Z19ST7735_SetTextColort    
+00002829  _Z6LED_Onj                  
+0000283d  _Z7LED_Offj                 
+00002851  TI_memcpy_small             
+00002863  __TI_decompress_none        
+00002875  _Z11Clock_Delayj            
+00002885  _Z10Clock_Freqv             
+00002891  _Z8PLL_Initv                
+000028a5  __aeabi_memcpy              
+000028a5  __aeabi_memcpy4             
+000028a5  __aeabi_memcpy8             
+000028ad  abort                       
+000028b2  C$$EXIT                     
+000028b3  HOSTexit                    
+000028b7  Reset_Handler               
+000028bb  _system_pre_init            
+00004e20  SHT$$INIT_ARRAY$$Base       
+00004e24  SHT$$INIT_ARRAY$$Limit      
+00004e50  __TI_Handler_Table_Base     
+00004e5c  __TI_Handler_Table_Limit    
+00004e64  __TI_CINIT_Base             
+00004e74  __TI_CINIT_Limit            
+00004e74  __TI_CINIT_Warm             
+20200000  __start___llvm_prf_bits     
+20200000  __start___llvm_prf_cnts     
+20200000  __stop___llvm_prf_bits      
+20200000  __stop___llvm_prf_cnts      
+20200000  _sys_memory                 
+20200200  board                       
+202002c8  fullRows                    
+20200318  SoundCount                  
+2020031c  SoundPt                     
+20200320  TExaSLogic                  
+20200324  TExaSadc                    
+2020032b  currentPiece                
+2020032c  nextPiece1                  
+2020032d  nextPiece2                  
+20200330  pieces                      
+20200390  Joystick                    
+202003a4  BusFreq                     
+202003a8  StX                         
+202003ac  StY                         
+202003b4  _lock                       
+202003b8  _unlock                     
+202003bc  anchor_col                  
+202003c0  anchor_row                  
+202003c8  numFullRows                 
+202003cc  score                       
+202003d0  timeLeft                    
+202003d4  totalRows                   
+202003d8  StTextColor                 
+202003de  gameOver                    
+202003df  isEnglish                   
+202003e0  playDropSound               
+202003e1  playGameoverSound           
+20207e00  __stack                     
+20208000  __STACK_END                 
+ffffffff  __TI_pprof_out_hndl         
+ffffffff  __TI_prof_data_size         
+ffffffff  __TI_prof_data_start        
+ffffffff  __binit__                   
+ffffffff  binit                       
+UNDEFED   __mpu_init                  
+UNDEFED   _system_post_cinit          
+
+[189 symbols]

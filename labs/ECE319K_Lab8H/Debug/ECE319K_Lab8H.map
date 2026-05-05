@@ -1,0 +1,737 @@
+******************************************************************************
+            TI ARM Clang Linker PC v4.0.4                      
+******************************************************************************
+>> Linked Thu Apr  9 13:35:31 2026
+
+OUTPUT FILE NAME:   <ECE319K_Lab8H.out>
+ENTRY POINT SYMBOL: "_c_int00_noargs"  address: 00002129
+
+
+MEMORY CONFIGURATION
+
+         name            origin    length      used     unused   attr    fill
+----------------------  --------  ---------  --------  --------  ----  --------
+  FLASH                 00000000   00020000  000029d8  0001d628  R  X
+  SRAM                  20200000   00008000  0000083c  000077c4  RW X
+  BCR_CONFIG            41c00000   00000080  00000000  00000080  R   
+  BSL_CONFIG            41c00100   00000080  00000000  00000080  R   
+
+
+SEGMENT ALLOCATION MAP
+
+run origin  load origin   length   init length attrs members
+----------  ----------- ---------- ----------- ----- -------
+00000000    00000000    000029d8   000029d8    r-x
+  00000000    00000000    000000c0   000000c0    r-- .intvecs
+  000000c0    000000c0    000022d0   000022d0    r-x .text
+  00002390    00002390    000005b0   000005b0    r-- .rodata
+  00002940    00002940    00000008   00000008    r-- .init_array
+  00002948    00002948    00000090   00000090    r-- .cinit
+20200000    20200000    0000063f   00000000    rw-
+  20200000    20200000    0000024d   00000000    rw- .data
+  20200250    20200250    00000200   00000000    rw- .sysmem
+  20200450    20200450    000001ef   00000000    rw- .bss
+20207e00    20207e00    00000200   00000000    rw-
+  20207e00    20207e00    00000200   00000000    rw- .stack
+
+
+SECTION ALLOCATION MAP
+
+ output                                  attributes/
+section   page    origin      length       input sections
+--------  ----  ----------  ----------   ----------------
+.intvecs   0    00000000    000000c0     
+                  00000000    000000c0     startup_mspm0g3507_ticlang.o (.intvecs)
+
+.binit     0    00000000    00000000     
+
+.text      0    000000c0    000022d0     
+                  000000c0    000001b4     Clock.o (.text._Z15Clock_Init80MHzi)
+                  00000274    000001a0     ST7735.o (.text._Z16ST7735_DrawCharSsscssh)
+                  00000414    00000154     libc.a : fopen.c.obj (.text._openfile)
+                  00000568    00000118     ST7735.o (.text._Z15ST7735_FillRectsssst)
+                  00000680    00000114     libc.a : memory.c.obj (.text.aligned_alloc)
+                  00000794    00000114     Lab8HMain.o (.text.main)
+                  000008a8    000000f8     SPI.o (.text._Z8SPI_Initv)
+                  000009a0    000000ec     libsysbm.a : add_device.c.obj (.text.add_device)
+                  00000a8c    000000e8     libc.a : memory.c.obj (.text.free)
+                  00000b74    000000e0            : setvbuf.c.obj (.text.setvbuf)
+                  00000c54    000000d4     UART2.o (.text._Z10UART2_Initv)
+                  00000d28    000000d0     ST7735.o (.text._Z14ST7735_OutCharc)
+                  00000df8    000000cc     ST7735.o (.text._Z16ST7735_PlotPointi)
+                  00000ec4    000000b0     ST7735.o (.text._Z20ST7735_DrawFastVLinessst)
+                  00000f74    000000a2     ST7735.o (.text._ZL11commandListPKh)
+                  00001016    00000002     libclang_rt.builtins.a : aeabi_div0.c.obj (.text.__aeabi_idiv0)
+                  00001018    000000a0     ST7735.o (.text._Z17ST7735_InitPrintf10initRFlags)
+                  000010b8    000000a0     libsysbm.a : open.c.obj (.text.open)
+                  00001158    00000098     ST7735.o (.text._Z12ST7735_InitR10initRFlags)
+                  000011f0    00000088     ST7735.o (.text._ZL13setAddrWindowhhhh)
+                  00001278    00000008     UART2.o (.text._GLOBAL__sub_I_UART2.cpp)
+                  00001280    00000088     libc.a : strcmp-armv6m.S.obj (.text:strcmp)
+                  00001308    00000084     UART2.o (.text.UART2_IRQHandler)
+                  0000138c    00000084     ST7735.o (.text._Z17ST7735_DrawStringttPcs)
+                  00001410    0000007c     LaunchPad.o (.text._Z14LaunchPad_Initv)
+                  0000148c    0000007c     libc.a : fclose.c.obj (.text.__TI_closefile)
+                  00001508    0000007c            : copy_decompress_lzss.c.obj (.text:decompress:lzss)
+                  00001584    00000074     ST7735.o (.text._Z16ST7735_PlotClearii)
+                  000015f8    00000070     ST7735.o (.text._Z16ST7735_DrawPixelsst)
+                  00001668    0000006c     libsysbm.a : hostlseek.c.obj (.text.HOSTlseek)
+                  000016d4    0000006c                : hostrename.c.obj (.text.HOSTrename)
+                  00001740    0000006c     libc.a : getdevice.c.obj (.text.getdevice)
+                  000017ac    00000064            : memory.c.obj (.text.split)
+                  00001810    00000060     libsysbm.a : hostopen.c.obj (.text.HOSTopen)
+                  00001870    00000058                : hostread.c.obj (.text.HOSTread)
+                  000018c8    00000058                : hostwrite.c.obj (.text.HOSTwrite)
+                  00001920    00000056     libclang_rt.builtins.a : aeabi_idivmod.S.obj (.text.__aeabi_idivmod)
+                  00001976    00000002     libc.a : _lock.c.obj (.text._nop)
+                  00001978    00000054            : autoinit.c.obj (.text:__TI_auto_init_nobinit)
+                  000019cc    00000052            : fflush.c.obj (.text.__TI_doflush)
+                  00001a1e    00000002     --HOLE-- [fill = 0]
+                  00001a20    00000050     libsysbm.a : close.c.obj (.text.close)
+                  00001a70    0000004e     FIFO2.o (.text._ZN5Queue3GetEPc)
+                  00001abe    0000004e     FIFO2.o (.text._ZN5Queue3PutEc)
+                  00001b0c    00000048     libsysbm.a : hostclose.c.obj (.text.HOSTclose)
+                  00001b54    00000048                : hostunlink.c.obj (.text.HOSTunlink)
+                  00001b9c    00000048     SPI.o (.text._Z14SPI_OutCommandc)
+                  00001be4    00000048     ST7735.o (.text._Z20ST7735_PlotNextErasev)
+                  00001c2c    00000040     SPI.o (.text._Z9SPI_Resetv)
+                  00001c6c    00000040     FIFO2.o (.text._ZN5Queue6IsFullEv)
+                  00001cac    00000040     libclang_rt.builtins.a : aeabi_uidivmod.S.obj (.text.__aeabi_uidivmod)
+                  00001cec    00000040     libc.a : fopen.c.obj (.text._search_fp)
+                  00001d2c    00000038     SPI.o (.text._Z11SPI_OutDatac)
+                  00001d64    00000038     LaunchPad.o (.text._Z15ActivatePortA_Bv)
+                  00001d9c    00000034     ST7735.o (.text._Z12ST7735_writeiPKcj)
+                  00001dd0    00000034     Clock.o (.text._Z14Clock_Delay1msj)
+                  00001e04    00000034     ST7735.o (.text._Z16ST7735_SetCursorjj)
+                  00001e38    00000034     libc.a : fopen.c.obj (.text.__TI_cleanup)
+                  00001e6c    00000034     libsysbm.a : trgmsg.c.obj (.text.__TI_readmsg)
+                  00001ea0    00000034                : trgmsg.c.obj (.text.__TI_writemsg)
+                  00001ed4    00000034     libc.a : exit.c.obj (.text.exit)
+                  00001f08    00000034            : getdevice.c.obj (.text.finddevice)
+                  00001f3c    00000034            : fopen.c.obj (.text.freopen)
+                  00001f70    00000032     ST7735.o (.text._Z15ST7735_Color565hhh)
+                  00001fa2    00000002     --HOLE-- [fill = 0]
+                  00001fa4    00000030     ST7735.o (.text._ZL10commonInitPKh)
+                  00001fd4    00000030     libc.a : fopen.c.obj (.text.fopen)
+                  00002004    0000002c     UART2.o (.text._Z12UART2_InCharv)
+                  00002030    0000002c     ST7735.o (.text._Z17ST7735_FillScreent)
+                  0000205c    0000002c     libsysbm.a : unlink.c.obj (.text.unlink)
+                  00002088    00000028     Lab8HMain.o (.text.TIMG12_IRQHandler)
+                  000020b0    00000028     FIFO2.o (.text._ZN5Queue7IsEmptyEv)
+                  000020d8    00000028     libc.a : memory.c.obj (.text.free_list_insert)
+                  00002100    00000028     libsysbm.a : write.c.obj (.text.write)
+                  00002128    00000028     libc.a : boot_cortex_m.c.obj (.text:_c_int00_noargs)
+                  00002150    00000026     ST7735.o (.text._Z16ST7735_OutStringPc)
+                  00002176    0000001e     ST7735.o (.text._ZL9pushColort)
+                  00002194    0000001e     SlidePot.o (.text._ZN8SlidePotC2Ejj)
+                  000021b2    00000002     --HOLE-- [fill = 0]
+                  000021b4    0000001c     startup_mspm0g3507_ticlang.o (.text.Default_Handler)
+                  000021d0    0000001c     startup_mspm0g3507_ticlang.o (.text.HardFault_Handler)
+                  000021ec    0000001c     libc.a : memory.c.obj (.text.free_list_remove)
+                  00002208    00000018     Lab8HMain.o (.text.__cxx_global_var_init)
+                  00002220    00000016     ST7735.o (.text._Z11ST7735_openPKcji)
+                  00002236    00000016     ST7735.o (.text._Z11ST7735_readiPcj)
+                  0000224c    00000016     libc.a : copy_zero_init.c.obj (.text:decompress:ZI:__TI_zero_init_nomemset)
+                  00002262    00000012            : memcpy16.S.obj (.text:TI_memcpy_small)
+                  00002274    00000012            : copy_decompress_none.c.obj (.text:decompress:none)
+                  00002286    00000010     Clock.o (.text._Z11Clock_Delayj)
+                  00002296    00000010     FIFO2.o (.text._ZN5QueueC2Ev)
+                  000022a6    00000002     --HOLE-- [fill = 0]
+                  000022a8    00000010     Lab8HMain.o (.text.__cxx_global_var_init.1)
+                  000022b8    00000010     UART2.o (.text.__cxx_global_var_init)
+                  000022c8    0000000e     libc.a : memory.c.obj (.text.OUTLINED_FUNCTION_0)
+                  000022d6    0000000e     ST7735.o (.text._Z12ST7735_lseekili)
+                  000022e4    0000000e     libsysbm.a : hostrename.c.obj (.text.strcpy)
+                  000022f2    0000000e                : hostrename.c.obj (.text.strlen)
+                  00002300    0000000e     libc.a : memset16.S.obj (.text:TI_memset_small)
+                  0000230e    0000000c     Lab8HMain.o (.text._GLOBAL__sub_I_Lab8HMain.cpp)
+                  0000231a    00000002     --HOLE-- [fill = 0]
+                  0000231c    0000000c     Clock.o (.text._Z10Clock_Freqv)
+                  00002328    0000000c     ST7735.o (.text._Z13ST7735_renamePKcS0_)
+                  00002334    0000000c     libclang_rt.builtins.a : aeabi_memset.S.obj (.text.__aeabi_memclr)
+                  00002340    0000000c     libc.a : memory.c.obj (.text.malloc)
+                  0000234c    0000000a     ST7735.o (.text._Z12ST7735_closei)
+                  00002356    0000000a     ST7735.o (.text._Z13ST7735_unlinkPKc)
+                  00002360    0000000a     Lab8HMain.o (.text._Z8PLL_Initv)
+                  0000236a    00000002     --HOLE-- [fill = 0]
+                  0000236c    00000008     libclang_rt.builtins.a : aeabi_memcpy.S.obj (.text.__aeabi_memcpy)
+                  00002374    00000008     libsysbm.a : remove.c.obj (.text.remove)
+                  0000237c    00000006     libc.a : exit.c.obj (.text:abort)
+                  00002382    00000004     libsysbm.a : hostexit.c.obj (.text.HOSTexit)
+                  00002386    00000004     startup_mspm0g3507_ticlang.o (.text.Reset_Handler)
+                  0000238a    00000004     libc.a : pre_init.c.obj (.text._system_pre_init)
+                  0000238e    00000002     --HOLE-- [fill = 0]
+
+.cinit     0    00002948    00000090     
+                  00002948    0000006b     (.cinit..data.load) [load image, compression = lzss]
+                  000029b3    00000001     --HOLE-- [fill = 0]
+                  000029b4    0000000c     (__TI_handler_table)
+                  000029c0    00000008     (.cinit..bss.load) [load image, compression = zero_init]
+                  000029c8    00000010     (__TI_cinit_table)
+
+.rodata    0    00002390    000005b0     
+                  00002390    000004fb     ST7735.o (.rodata._ZL4Font)
+                  0000288b    0000003b     ST7735.o (.rodata._ZL5Rcmd1)
+                  000028c6    0000002b     ST7735.o (.rodata._ZL5Rcmd3)
+                  000028f1    00000016     ST7735.o (.rodata.str1.14736978382213673245.1)
+                  00002907    0000000d     ST7735.o (.rodata._ZL10Rcmd2green)
+                  00002914    0000000d     ST7735.o (.rodata._ZL8Rcmd2red)
+                  00002921    00000008     ST7735.o (.rodata.str1.7209918599617305731.1)
+                  00002929    00000007     ST7735.o (.rodata.str1.10208736415454880443.1)
+                  00002930    00000007     Lab8HMain.o (.rodata.str1.14747941991148213562.1)
+                  00002937    00000007     ST7735.o (.rodata.str1.8723687351022562626.1)
+                  0000293e    00000002     ST7735.o (.rodata.str1.18358205720993799461.1)
+
+.init_array 
+*          0    00002940    00000008     
+                  00002940    00000004     UART2.o (.init_array)
+                  00002944    00000004     Lab8HMain.o (.init_array)
+
+.data      0    20200000    0000024d     UNINITIALIZED
+                  20200000    000000f0     libc.a : defs.c.obj (.data._ftable)
+                  202000f0    00000078     libsysbm.a : host_device.c.obj (.data._device)
+                  20200168    00000050                : host_device.c.obj (.data._stream)
+                  202001b8    00000028     UART2.o (.data.FIFO2)
+                  202001e0    00000028     Lab8HMain.o (.data.FIFO)
+                  20200208    00000014     Lab8HMain.o (.data.Sensor)
+                  2020021c    00000008     libc.a : exit.c.obj (.data..L_MergedGlobals)
+                  20200224    00000004     Clock.o (.data.BusFreq)
+                  20200228    00000004     ST7735.o (.data.StX)
+                  2020022c    00000004     ST7735.o (.data.StY)
+                  20200230    00000004     libc.a : defs.c.obj (.data.__TI_ft_end)
+                  20200234    00000004            : _lock.c.obj (.data._lock)
+                  20200238    00000004            : _lock.c.obj (.data._unlock)
+                  2020023c    00000002     ST7735.o (.data.StTextColor)
+                  2020023e    00000002     ST7735.o (.data._ZL6_width)
+                  20200240    00000002     ST7735.o (.data._ZL7_height)
+                  20200242    00000002     --HOLE--
+                  20200244    00000001     libsysbm.a : add_device.c.obj (.data.add_device.device_init)
+                  20200245    00000003     --HOLE--
+                  20200248    00000001     libc.a : memory.c.obj (.data.memory_is_initialized)
+                  20200249    00000003     --HOLE--
+                  2020024c    00000001     libsysbm.a : open.c.obj (.data.open.stream_init)
+
+.sysmem    0    20200250    00000200     UNINITIALIZED
+                  20200250    00000010     libc.a : memory.c.obj (.sysmem)
+                  20200260    000001f0     --HOLE--
+
+.bss       0    20200450    000001ef     UNINITIALIZED
+                  20200450    00000120     libsysbm.a : trgmsg.c.obj (.bss:_CIOBUF_)
+                  20200570    000000a0     libc.a : defs.c.obj (.bss.__TI_tmpnams)
+                  20200610    00000008     libsysbm.a : hostopen.c.obj (.bss.parmbuf)
+                  20200618    00000004     UART2.o (.bss.LostData)
+                  2020061c    00000004     Lab8HMain.o (.bss.ReceiveCount)
+                  20200620    00000004     UART2.o (.bss.RxCounter)
+                  20200624    00000004     ST7735.o (.bss.X)
+                  20200628    00000004     ST7735.o (.bss.Ymax)
+                  2020062c    00000004     ST7735.o (.bss.Ymin)
+                  20200630    00000004     ST7735.o (.bss.Yrange)
+                  20200634    00000004     libc.a : memory.c.obj (.bss.sys_free)
+                  20200638    00000001     ST7735.o (.bss._ZL8ColStart)
+                  20200639    00000001     ST7735.o (.bss._ZL8RowStart)
+                  2020063a    00000001     ST7735.o (.bss._ZL8TabColor)
+                  2020063b    00000001     Lab8HMain.o (.bss.data1)
+                  2020063c    00000001     Lab8HMain.o (.bss.data2)
+                  2020063d    00000001     Lab8HMain.o (.bss.data3)
+                  2020063e    00000001     Lab8HMain.o (.bss.data4)
+
+.stack     0    20207e00    00000200     UNINITIALIZED
+                  20207e00    00000004     libc.a : boot_cortex_m.c.obj (.stack)
+                  20207e04    000001fc     --HOLE--
+
+__llvm_prf_cnts 
+*          0    20200000    00000000     UNINITIALIZED
+
+__llvm_prf_bits 
+*          0    20200000    00000000     UNINITIALIZED
+
+MODULE SUMMARY
+
+       Module                         code   ro data   rw data
+       ------                         ----   -------   -------
+    .\
+       ST7735.o                       2730   1449      33     
+       Clock.o                        516    0         4      
+       UART2.o                        412    4         48     
+       Lab8HMain.o                    378    11        68     
+       SPI.o                          440    0         0      
+       FIFO2.o                        276    0         0      
+       LaunchPad.o                    180    0         0      
+       SlidePot.o                     30     0         0      
+    +--+------------------------------+------+---------+---------+
+       Total:                         4962   1464      153    
+                                                              
+    .\ticlang\
+       startup_mspm0g3507_ticlang.o   60     192       0      
+    +--+------------------------------+------+---------+---------+
+       Total:                         60     192       0      
+                                                              
+    C:\ti\ccs2040\ccs\tools\compiler\ti-cgt-armllvm_4.0.4.LTS\lib\armv6m-ti-none-eabi/c/libc.a
+       memory.c.obj                   702    0         5      
+       fopen.c.obj                    556    0         0      
+       defs.c.obj                     0      0         404    
+       setvbuf.c.obj                  224    0         0      
+       getdevice.c.obj                160    0         0      
+       strcmp-armv6m.S.obj            136    0         0      
+       copy_decompress_lzss.c.obj     124    0         0      
+       fclose.c.obj                   124    0         0      
+       autoinit.c.obj                 84     0         0      
+       fflush.c.obj                   82     0         0      
+       exit.c.obj                     58     0         8      
+       boot_cortex_m.c.obj            40     0         0      
+       copy_zero_init.c.obj           22     0         0      
+       copy_decompress_none.c.obj     18     0         0      
+       memcpy16.S.obj                 18     0         0      
+       memset16.S.obj                 14     0         0      
+       _lock.c.obj                    2      0         8      
+       pre_init.c.obj                 4      0         0      
+    +--+------------------------------+------+---------+---------+
+       Total:                         2368   0         425    
+                                                              
+    C:\ti\ccs2040\ccs\tools\compiler\ti-cgt-armllvm_4.0.4.LTS\lib\armv6m-ti-none-eabi/c/libsysbm.a
+       trgmsg.c.obj                   104    0         288    
+       add_device.c.obj               236    0         1      
+       host_device.c.obj              0      0         200    
+       open.c.obj                     160    0         1      
+       hostrename.c.obj               136    0         0      
+       hostlseek.c.obj                108    0         0      
+       hostopen.c.obj                 96     0         8      
+       hostread.c.obj                 88     0         0      
+       hostwrite.c.obj                88     0         0      
+       close.c.obj                    80     0         0      
+       hostclose.c.obj                72     0         0      
+       hostunlink.c.obj               72     0         0      
+       unlink.c.obj                   44     0         0      
+       write.c.obj                    40     0         0      
+       remove.c.obj                   8      0         0      
+       hostexit.c.obj                 4      0         0      
+    +--+------------------------------+------+---------+---------+
+       Total:                         1336   0         498    
+                                                              
+    C:\ti\ccs2040\ccs\tools\compiler\ti-cgt-armllvm_4.0.4.LTS\lib\armv6m-ti-none-eabi/libclang_rt.builtins.a
+       aeabi_idivmod.S.obj            86     0         0      
+       aeabi_uidivmod.S.obj           64     0         0      
+       aeabi_memset.S.obj             12     0         0      
+       aeabi_memcpy.S.obj             8      0         0      
+       aeabi_div0.c.obj               2      0         0      
+    +--+------------------------------+------+---------+---------+
+       Total:                         172    0         0      
+                                                              
+       Heap:                          0      0         512    
+       Stack:                         0      0         512    
+       Linker Generated:              0      143       0      
+    +--+------------------------------+------+---------+---------+
+       Grand Total:                   8898   1799      2100   
+
+
+LINKER GENERATED COPY TABLES
+
+__TI_cinit_table @ 000029c8 records: 2, size/record: 8, table size: 16
+	.data: load addr=00002948, load size=0000006b bytes, run addr=20200000, run size=0000024d bytes, compression=lzss
+	.bss: load addr=000029c0, load size=00000008 bytes, run addr=20200450, run size=000001ef bytes, compression=zero_init
+
+
+LINKER GENERATED HANDLER TABLE
+
+__TI_handler_table @ 000029b4 records: 3, size/record: 4, table size: 12
+	index: 0, handler: __TI_decompress_lzss
+	index: 1, handler: __TI_decompress_none
+	index: 2, handler: __TI_zero_init
+
+
+GLOBAL SYMBOLS: SORTED ALPHABETICALLY BY Name 
+
+address   name                             
+-------   ----                             
+000021b5  ADC0_IRQHandler                  
+000021b5  ADC1_IRQHandler                  
+000021b5  AES_IRQHandler                   
+20200224  BusFreq                          
+00002382  C$$EXIT                          
+00001ecd  C$$IO$$                          
+000021b5  CANFD0_IRQHandler                
+000021b5  DAC0_IRQHandler                  
+000021b5  DMA_IRQHandler                   
+000021b5  Default_Handler                  
+202001e0  FIFO                             
+202001b8  FIFO2                            
+000021b5  GROUP0_IRQHandler                
+000021b5  GROUP1_IRQHandler                
+00001b0d  HOSTclose                        
+00002383  HOSTexit                         
+00001669  HOSTlseek                        
+00001811  HOSTopen                         
+00001871  HOSTread                         
+000016d5  HOSTrename                       
+00001b55  HOSTunlink                       
+000018c9  HOSTwrite                        
+000021d1  HardFault_Handler                
+000021b5  I2C0_IRQHandler                  
+000021b5  I2C1_IRQHandler                  
+20200618  LostData                         
+000021b5  NMI_Handler                      
+000021b5  PendSV_Handler                   
+000021b5  RTC_IRQHandler                   
+2020061c  ReceiveCount                     
+00002387  Reset_Handler                    
+20200620  RxCounter                        
+00002940  SHT$$INIT_ARRAY$$Base            
+00002948  SHT$$INIT_ARRAY$$Limit           
+000021b5  SPI0_IRQHandler                  
+000021b5  SPI1_IRQHandler                  
+000021b5  SVC_Handler                      
+20200208  Sensor                           
+2020023c  StTextColor                      
+20200228  StX                              
+2020022c  StY                              
+000021b5  SysTick_Handler                  
+000021b5  TIMA0_IRQHandler                 
+000021b5  TIMA1_IRQHandler                 
+000021b5  TIMG0_IRQHandler                 
+00002089  TIMG12_IRQHandler                
+000021b5  TIMG6_IRQHandler                 
+000021b5  TIMG7_IRQHandler                 
+000021b5  TIMG8_IRQHandler                 
+00002263  TI_memcpy_small                  
+00002301  TI_memset_small                  
+000021b5  UART0_IRQHandler                 
+000021b5  UART1_IRQHandler                 
+00001309  UART2_IRQHandler                 
+000021b5  UART3_IRQHandler                 
+20200624  X                                
+20200628  Ymax                             
+2020062c  Ymin                             
+20200630  Yrange                           
+20200450  _CIOBUF_                         
+0000231d  _Z10Clock_Freqv                  
+00000c55  _Z10UART2_Initv                  
+00002287  _Z11Clock_Delayj                 
+00001d2d  _Z11SPI_OutDatac                 
+00002221  _Z11ST7735_openPKcji             
+00002237  _Z11ST7735_readiPcj              
+00001159  _Z12ST7735_InitR10initRFlags     
+0000234d  _Z12ST7735_closei                
+000022d7  _Z12ST7735_lseekili              
+00001d9d  _Z12ST7735_writeiPKcj            
+00002005  _Z12UART2_InCharv                
+00002329  _Z13ST7735_renamePKcS0_          
+00002357  _Z13ST7735_unlinkPKc             
+00001dd1  _Z14Clock_Delay1msj              
+00001411  _Z14LaunchPad_Initv              
+00001b9d  _Z14SPI_OutCommandc              
+00000d29  _Z14ST7735_OutCharc              
+00001d65  _Z15ActivatePortA_Bv             
+000000c1  _Z15Clock_Init80MHzi             
+00001f71  _Z15ST7735_Color565hhh           
+00000569  _Z15ST7735_FillRectsssst         
+00000275  _Z16ST7735_DrawCharSsscssh       
+000015f9  _Z16ST7735_DrawPixelsst          
+00002151  _Z16ST7735_OutStringPc           
+00001585  _Z16ST7735_PlotClearii           
+00000df9  _Z16ST7735_PlotPointi            
+00001e05  _Z16ST7735_SetCursorjj           
+0000138d  _Z17ST7735_DrawStringttPcs       
+00002031  _Z17ST7735_FillScreent           
+00001019  _Z17ST7735_InitPrintf10initRFlags
+00000ec5  _Z20ST7735_DrawFastVLinessst     
+00001be5  _Z20ST7735_PlotNextErasev        
+00002361  _Z8PLL_Initv                     
+000008a9  _Z8SPI_Initv                     
+00001c2d  _Z9SPI_Resetv                    
+00001a71  _ZN5Queue3GetEPc                 
+00001abf  _ZN5Queue3PutEc                  
+00001c6d  _ZN5Queue6IsFullEv               
+000020b1  _ZN5Queue7IsEmptyEv              
+00002297  _ZN5QueueC1Ev                    
+00002297  _ZN5QueueC2Ev                    
+00002195  _ZN8SlidePotC1Ejj                
+00002195  _ZN8SlidePotC2Ejj                
+20200450  __CIOBUF_                        
+20208000  __STACK_END                      
+00000200  __STACK_SIZE                     
+00000200  __SYSMEM_SIZE                    
+00000000  __TI_ATRegion0_region_sz         
+00000000  __TI_ATRegion0_src_addr          
+00000000  __TI_ATRegion0_trg_addr          
+00000000  __TI_ATRegion1_region_sz         
+00000000  __TI_ATRegion1_src_addr          
+00000000  __TI_ATRegion1_trg_addr          
+00000000  __TI_ATRegion2_region_sz         
+00000000  __TI_ATRegion2_src_addr          
+00000000  __TI_ATRegion2_trg_addr          
+000029c8  __TI_CINIT_Base                  
+000029d8  __TI_CINIT_Limit                 
+000029d8  __TI_CINIT_Warm                  
+000029b4  __TI_Handler_Table_Base          
+000029c0  __TI_Handler_Table_Limit         
+00001979  __TI_auto_init_nobinit           
+00001e39  __TI_cleanup                     
+2020021c  __TI_cleanup_ptr                 
+0000148d  __TI_closefile                   
+00001509  __TI_decompress_lzss             
+00002275  __TI_decompress_none             
+000019cd  __TI_doflush                     
+20200220  __TI_dtors_ptr                   
+20200230  __TI_ft_end                      
+ffffffff  __TI_pprof_out_hndl              
+ffffffff  __TI_prof_data_size              
+ffffffff  __TI_prof_data_start             
+00001e6d  __TI_readmsg                     
+00000000  __TI_static_base__               
+20200570  __TI_tmpnams                     
+00001ea1  __TI_writemsg                    
+0000224d  __TI_zero_init_nomemset          
+00001921  __aeabi_idiv                     
+00001017  __aeabi_idiv0                    
+00001921  __aeabi_idivmod                  
+00002335  __aeabi_memclr                   
+00002335  __aeabi_memclr4                  
+00002335  __aeabi_memclr8                  
+0000236d  __aeabi_memcpy                   
+0000236d  __aeabi_memcpy4                  
+0000236d  __aeabi_memcpy8                  
+00001cad  __aeabi_uidiv                    
+00001cad  __aeabi_uidivmod                 
+ffffffff  __binit__                        
+UNDEFED   __mpu_init                       
+20207e00  __stack                          
+20200000  __start___llvm_prf_bits          
+20200000  __start___llvm_prf_cnts          
+20200000  __stop___llvm_prf_bits           
+20200000  __stop___llvm_prf_cnts           
+00002129  _c_int00_noargs                  
+202000f0  _device                          
+20200000  _ftable                          
+20200234  _lock                            
+00001977  _nop                             
+20200168  _stream                          
+20200250  _sys_memory                      
+UNDEFED   _system_post_cinit               
+0000238b  _system_pre_init                 
+20200238  _unlock                          
+0000237d  abort                            
+000009a1  add_device                       
+00000681  aligned_alloc                    
+ffffffff  binit                            
+00001a21  close                            
+2020063b  data1                            
+2020063c  data2                            
+2020063d  data3                            
+2020063e  data4                            
+00001ed5  exit                             
+00001f09  finddevice                       
+00001fd5  fopen                            
+00000a8d  free                             
+00001f3d  freopen                          
+00001741  getdevice                        
+00000000  interruptVectors                 
+00000795  main                             
+00002341  malloc                           
+00000681  memalign                         
+000010b9  open                             
+20200610  parmbuf                          
+00002375  remove                           
+00000b75  setvbuf                          
+00001281  strcmp                           
+0000205d  unlink                           
+00002101  write                            
+
+
+GLOBAL SYMBOLS: SORTED BY Symbol Address 
+
+address   name                             
+-------   ----                             
+00000000  __TI_ATRegion0_region_sz         
+00000000  __TI_ATRegion0_src_addr          
+00000000  __TI_ATRegion0_trg_addr          
+00000000  __TI_ATRegion1_region_sz         
+00000000  __TI_ATRegion1_src_addr          
+00000000  __TI_ATRegion1_trg_addr          
+00000000  __TI_ATRegion2_region_sz         
+00000000  __TI_ATRegion2_src_addr          
+00000000  __TI_ATRegion2_trg_addr          
+00000000  __TI_static_base__               
+00000000  interruptVectors                 
+000000c1  _Z15Clock_Init80MHzi             
+00000200  __STACK_SIZE                     
+00000200  __SYSMEM_SIZE                    
+00000275  _Z16ST7735_DrawCharSsscssh       
+00000569  _Z15ST7735_FillRectsssst         
+00000681  aligned_alloc                    
+00000681  memalign                         
+00000795  main                             
+000008a9  _Z8SPI_Initv                     
+000009a1  add_device                       
+00000a8d  free                             
+00000b75  setvbuf                          
+00000c55  _Z10UART2_Initv                  
+00000d29  _Z14ST7735_OutCharc              
+00000df9  _Z16ST7735_PlotPointi            
+00000ec5  _Z20ST7735_DrawFastVLinessst     
+00001017  __aeabi_idiv0                    
+00001019  _Z17ST7735_InitPrintf10initRFlags
+000010b9  open                             
+00001159  _Z12ST7735_InitR10initRFlags     
+00001281  strcmp                           
+00001309  UART2_IRQHandler                 
+0000138d  _Z17ST7735_DrawStringttPcs       
+00001411  _Z14LaunchPad_Initv              
+0000148d  __TI_closefile                   
+00001509  __TI_decompress_lzss             
+00001585  _Z16ST7735_PlotClearii           
+000015f9  _Z16ST7735_DrawPixelsst          
+00001669  HOSTlseek                        
+000016d5  HOSTrename                       
+00001741  getdevice                        
+00001811  HOSTopen                         
+00001871  HOSTread                         
+000018c9  HOSTwrite                        
+00001921  __aeabi_idiv                     
+00001921  __aeabi_idivmod                  
+00001977  _nop                             
+00001979  __TI_auto_init_nobinit           
+000019cd  __TI_doflush                     
+00001a21  close                            
+00001a71  _ZN5Queue3GetEPc                 
+00001abf  _ZN5Queue3PutEc                  
+00001b0d  HOSTclose                        
+00001b55  HOSTunlink                       
+00001b9d  _Z14SPI_OutCommandc              
+00001be5  _Z20ST7735_PlotNextErasev        
+00001c2d  _Z9SPI_Resetv                    
+00001c6d  _ZN5Queue6IsFullEv               
+00001cad  __aeabi_uidiv                    
+00001cad  __aeabi_uidivmod                 
+00001d2d  _Z11SPI_OutDatac                 
+00001d65  _Z15ActivatePortA_Bv             
+00001d9d  _Z12ST7735_writeiPKcj            
+00001dd1  _Z14Clock_Delay1msj              
+00001e05  _Z16ST7735_SetCursorjj           
+00001e39  __TI_cleanup                     
+00001e6d  __TI_readmsg                     
+00001ea1  __TI_writemsg                    
+00001ecd  C$$IO$$                          
+00001ed5  exit                             
+00001f09  finddevice                       
+00001f3d  freopen                          
+00001f71  _Z15ST7735_Color565hhh           
+00001fd5  fopen                            
+00002005  _Z12UART2_InCharv                
+00002031  _Z17ST7735_FillScreent           
+0000205d  unlink                           
+00002089  TIMG12_IRQHandler                
+000020b1  _ZN5Queue7IsEmptyEv              
+00002101  write                            
+00002129  _c_int00_noargs                  
+00002151  _Z16ST7735_OutStringPc           
+00002195  _ZN8SlidePotC1Ejj                
+00002195  _ZN8SlidePotC2Ejj                
+000021b5  ADC0_IRQHandler                  
+000021b5  ADC1_IRQHandler                  
+000021b5  AES_IRQHandler                   
+000021b5  CANFD0_IRQHandler                
+000021b5  DAC0_IRQHandler                  
+000021b5  DMA_IRQHandler                   
+000021b5  Default_Handler                  
+000021b5  GROUP0_IRQHandler                
+000021b5  GROUP1_IRQHandler                
+000021b5  I2C0_IRQHandler                  
+000021b5  I2C1_IRQHandler                  
+000021b5  NMI_Handler                      
+000021b5  PendSV_Handler                   
+000021b5  RTC_IRQHandler                   
+000021b5  SPI0_IRQHandler                  
+000021b5  SPI1_IRQHandler                  
+000021b5  SVC_Handler                      
+000021b5  SysTick_Handler                  
+000021b5  TIMA0_IRQHandler                 
+000021b5  TIMA1_IRQHandler                 
+000021b5  TIMG0_IRQHandler                 
+000021b5  TIMG6_IRQHandler                 
+000021b5  TIMG7_IRQHandler                 
+000021b5  TIMG8_IRQHandler                 
+000021b5  UART0_IRQHandler                 
+000021b5  UART1_IRQHandler                 
+000021b5  UART3_IRQHandler                 
+000021d1  HardFault_Handler                
+00002221  _Z11ST7735_openPKcji             
+00002237  _Z11ST7735_readiPcj              
+0000224d  __TI_zero_init_nomemset          
+00002263  TI_memcpy_small                  
+00002275  __TI_decompress_none             
+00002287  _Z11Clock_Delayj                 
+00002297  _ZN5QueueC1Ev                    
+00002297  _ZN5QueueC2Ev                    
+000022d7  _Z12ST7735_lseekili              
+00002301  TI_memset_small                  
+0000231d  _Z10Clock_Freqv                  
+00002329  _Z13ST7735_renamePKcS0_          
+00002335  __aeabi_memclr                   
+00002335  __aeabi_memclr4                  
+00002335  __aeabi_memclr8                  
+00002341  malloc                           
+0000234d  _Z12ST7735_closei                
+00002357  _Z13ST7735_unlinkPKc             
+00002361  _Z8PLL_Initv                     
+0000236d  __aeabi_memcpy                   
+0000236d  __aeabi_memcpy4                  
+0000236d  __aeabi_memcpy8                  
+00002375  remove                           
+0000237d  abort                            
+00002382  C$$EXIT                          
+00002383  HOSTexit                         
+00002387  Reset_Handler                    
+0000238b  _system_pre_init                 
+00002940  SHT$$INIT_ARRAY$$Base            
+00002948  SHT$$INIT_ARRAY$$Limit           
+000029b4  __TI_Handler_Table_Base          
+000029c0  __TI_Handler_Table_Limit         
+000029c8  __TI_CINIT_Base                  
+000029d8  __TI_CINIT_Limit                 
+000029d8  __TI_CINIT_Warm                  
+20200000  __start___llvm_prf_bits          
+20200000  __start___llvm_prf_cnts          
+20200000  __stop___llvm_prf_bits           
+20200000  __stop___llvm_prf_cnts           
+20200000  _ftable                          
+202000f0  _device                          
+20200168  _stream                          
+202001b8  FIFO2                            
+202001e0  FIFO                             
+20200208  Sensor                           
+2020021c  __TI_cleanup_ptr                 
+20200220  __TI_dtors_ptr                   
+20200224  BusFreq                          
+20200228  StX                              
+2020022c  StY                              
+20200230  __TI_ft_end                      
+20200234  _lock                            
+20200238  _unlock                          
+2020023c  StTextColor                      
+20200250  _sys_memory                      
+20200450  _CIOBUF_                         
+20200450  __CIOBUF_                        
+20200570  __TI_tmpnams                     
+20200610  parmbuf                          
+20200618  LostData                         
+2020061c  ReceiveCount                     
+20200620  RxCounter                        
+20200624  X                                
+20200628  Ymax                             
+2020062c  Ymin                             
+20200630  Yrange                           
+2020063b  data1                            
+2020063c  data2                            
+2020063d  data3                            
+2020063e  data4                            
+20207e00  __stack                          
+20208000  __STACK_END                      
+ffffffff  __TI_pprof_out_hndl              
+ffffffff  __TI_prof_data_size              
+ffffffff  __TI_prof_data_start             
+ffffffff  __binit__                        
+ffffffff  binit                            
+UNDEFED   __mpu_init                       
+UNDEFED   _system_post_cinit               
+
+[192 symbols]
